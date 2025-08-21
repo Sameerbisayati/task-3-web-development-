@@ -52,10 +52,6 @@ CSS3 (Media Queries, Responsive Design)
 JavaScript (DOM Manipulation, Fetch API)
 
 
-📷 Screenshots
-
-(Add screenshots of your running webpage here.)
-
 👨‍💻 Author
 
 Sameer Bisayati

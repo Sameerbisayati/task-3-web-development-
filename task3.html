@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 3 Project</title>
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      text-align: center;
+      background: #f4f4f9;
+      color: #333;
+    }
+    nav {
+      background: #0077b6;
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: bold;
+    }
+    section {
+      max-width: 900px;
+      margin: 1rem auto;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-bottom: 1rem;
+      color: #0077b6;
+      font-size: 1.8rem;
+    }
+    .responsive-container {
+      display: flex;
+      gap: 1rem;
+    }
+    .responsive-box {
+      flex: 1;
+      background: #90e0ef;
+      padding: 3rem;
+      border-radius: 8px;
+      font-size: 1.3rem;
+    }
+    .carousel {
+      position: relative;
+      max-width: 100%;
+      height: 400px;
+      overflow: hidden;
+      border-radius: 10px;
+      margin: 0 auto;
+    }
+    .carousel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .carousel img.active {
+      display: block;
+    }
+    .carousel button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      font-size: 1.5rem;
+      border-radius: 5px;
+    }
+    .prev { left: 10px; }
+    .next { right: 10px; }
+    .quiz-option {
+      display: block;
+      margin: 10px auto;
+      padding: 10px 20px;
+      width: 60%;
+      background: #0077b6;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .quiz-option:hover {
+      background: #023e8a;
+    }
+    #joke {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      font-style: italic;
+    }
+    footer {
+      background: #0077b6;
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+      font-size: 1rem;
+    }
+    @media(max-width: 992px) {
+      .responsive-container { flex-direction: column;}
+      .responsive-box { font-size: 1.1rem;color: yellow; }
+    }
+    @media(max-width: 768px) {
+      h2 { font-size: 1.5rem; }
+      .responsive-box { padding: 2rem; font-size: 1rem;color: red; }
+    }
+    @media(max-width: 480px) {
+      h2 { font-size: 1.2rem; }
+      .responsive-box { padding: 1.5rem; font-size: 0.9rem;color: green; }
+      .quiz-option { width: 90%; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#responsive">Responsive Layout</a>
+    <a href="#carousel">Image Carousel</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#joke">Jokes</a>
+  </nav>
+
+  <section id="responsive">
+    <h2>Responsive Layout</h2>
+    <div class="responsive-container">
+      <div class="responsive-box">Box 1</div>
+      <div class="responsive-box">Box 2</div>
+      <div class="responsive-box">Box 3</div>
+    </div>
+  </section>
+
+  <section id="carousel">
+    <h2>Image Carousel</h2>
+    <div class="carousel">
+      <img src="https://picsum.photos/id/1015/800/400" class="active">
+      <img src="https://picsum.photos/id/1025/800/400">
+      <img src="https://picsum.photos/id/1035/800/400">
+      <button class="prev">&#10094;</button>
+      <button class="next">&#10095;</button>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <h2>Interactive Quiz</h2>
+    <p id="quiz-question"></p>
+    <div id="quiz-options"></div>
+  </section>
+
+  <section>
+    <h2>Random Joke</h2>
+    <button onclick="getJoke()">Get New Joke</button>
+    <p id="joke"></p>
+  </section>
+
+  <footer>
+    <p>Sameer Bisayati - BCA 3rd Year Student</p>
+  </footer>
+
+  <script>
+    const images = document.querySelectorAll(".carousel img");
+    const prevBtn = document.querySelector(".prev");
+    const nextBtn = document.querySelector(".next");
+    let currentIndex = 0;
+    let interval = setInterval(nextImage, 3000);
+
+    function showImage(index) {
+      images.forEach((img, i) => img.classList.toggle("active", i === index));
+    }
+    function nextImage() {
+      currentIndex = (currentIndex + 1) % images.length;
+      showImage(currentIndex);
+    }
+    function prevImage() {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      showImage(currentIndex);
+    }
+    nextBtn.addEventListener("click", () => { nextImage(); resetInterval(); });
+    prevBtn.addEventListener("click", () => { prevImage(); resetInterval(); });
+    function resetInterval() {
+      clearInterval(interval);
+      interval = setInterval(nextImage, 3000);
+    }
+
+    const quizData = [
+      { question: "What is the capital of France?", options: ["Paris","London","Berlin","Madrid"], answer: "Paris" },
+      { question: "Which planet is known as the Red Planet?", options: ["Earth","Mars","Jupiter","Venus"], answer: "Mars" },
+      { question: "What is 5 + 7?", options: ["10","11","12","13"], answer: "12" }
+    ];
+    let quizIndex = 0;
+    const questionEl = document.getElementById("quiz-question");
+    const optionsEl = document.getElementById("quiz-options");
+
+    function loadQuiz() {
+      const current = quizData[quizIndex];
+      questionEl.textContent = current.question;
+      optionsEl.innerHTML = "";
+      current.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.textContent = opt;
+        btn.className = "quiz-option";
+        btn.onclick = () => checkAnswer(opt);
+        optionsEl.appendChild(btn);
+      });
+    }
+    function checkAnswer(selected) {
+      if (selected === quizData[quizIndex].answer) {
+        quizIndex = (quizIndex + 1) % quizData.length;
+        loadQuiz();
+      } else {
+        alert("Wrong! Try again.");
+      }
+    }
+    loadQuiz();
+
+    async function getJoke() {
+      const res = await fetch("https://official-joke-api.appspot.com/random_joke");
+      const data = await res.json();
+      document.getElementById("joke").textContent = data.setup + " - " + data.punchline;
+    }
+    getJoke();
+  </script>
+
+</body>
+</html>
